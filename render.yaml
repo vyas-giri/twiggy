@@ -1,0 +1,19 @@
+# Render Blueprint for the backend. Secrets use sync:false, so Render asks for them in the dashboard
+# and they never live in git.
+services:
+  - type: web
+    name: twiggy-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false

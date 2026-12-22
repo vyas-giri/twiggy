@@ -1,0 +1,25 @@
+# Secrets: never commit real env files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+*.local
+.vercel/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
